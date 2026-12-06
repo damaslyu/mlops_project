@@ -8,7 +8,9 @@
 
 - `01_training.ipynb`: обучение и метрики.
 - `02_pipeline.ipynb`: Pipeline, сохранение и загрузка.
-- `src/`: чтение S3, модель и сохранение.
+- `src/`: чтение S3, модель и обучение.
+- `docker/train.Dockerfile`: контейнер обучения.
+- `compose.yaml`: сервис `train` и volume модели.
 
 ## Настройка
 
@@ -28,7 +30,16 @@ cp .env.example .env
 
 ```bash
 uv run jupyter lab
+uv run python -m src.train
 ```
 
-Обучение и метрики: `01_training.ipynb`.
-Pipeline и сохранение в `models/model.pkl`: `02_pipeline.ipynb`.
+Обучение создаёт `models/model.pkl` и `models/metrics.json`.
+Для запуска в Docker:
+
+```bash
+docker compose up --build
+```
+
+`train` читает S3, обучает Pipeline и сохраняет модель в общий volume.
+
+Остановка: `docker compose down`.
