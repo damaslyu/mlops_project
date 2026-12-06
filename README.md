@@ -2,12 +2,13 @@
 
 Прогноз цены за ночь в GBP по характеристикам жилья Inside Airbnb London.
 Данные: `s3://mlops26-course-bucket/prepared/train.csv`, 5724 объявления.
-Модель: RandomForestRegressor.
+Обработка признаков и RandomForestRegressor объединены в sklearn Pipeline.
 
 ## Структура
 
 - `01_training.ipynb`: обучение и метрики.
-- `src/`: чтение S3 и расчёт метрик.
+- `02_pipeline.ipynb`: Pipeline, сохранение и загрузка.
+- `src/`: чтение S3, модель и сохранение.
 
 ## Настройка
 
@@ -30,3 +31,4 @@ uv run jupyter lab
 ```
 
 Обучение и метрики: `01_training.ipynb`.
+Pipeline и сохранение в `models/model.pkl`: `02_pipeline.ipynb`.
