@@ -8,9 +8,10 @@
 
 - `01_training.ipynb`: обучение и метрики.
 - `02_pipeline.ipynb`: Pipeline, сохранение и загрузка.
-- `src/`: чтение S3, модель и обучение.
-- `docker/train.Dockerfile`: контейнер обучения.
-- `compose.yaml`: сервис `train` и volume модели.
+- `src/`: чтение S3, модель, обучение и FastAPI.
+- `docker/`: Dockerfile для обучения и API.
+- `compose.yaml`: сервисы `train`, `api` и общий volume.
+- `examples/predict_request.json`: пример входных данных.
 
 ## Настройка
 
@@ -41,5 +42,15 @@ docker compose up --build
 ```
 
 `train` читает S3, обучает Pipeline и сохраняет модель в общий volume.
+После успешного завершения `train` запускается `api` и загружает модель без обучения.
 
-Остановка: `docker compose down`.
+В другом терминале:
+
+```bash
+curl -X POST http://localhost:8000/predict \
+  -H 'Content-Type: application/json' \
+  -d @examples/predict_request.json
+```
+
+Ответ: `{"predictions": [330.35]}`. Значение может немного отличаться.
+Swagger: http://localhost:8000/docs. Остановка: `docker compose down`.
