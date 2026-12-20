@@ -54,3 +54,8 @@ curl -X POST http://localhost:8000/predict \
 
 Ответ: `{"predictions": [330.35]}`. Значение может немного отличаться.
 Swagger: http://localhost:8000/docs. Остановка: `docker compose down`.
+
+## ДЗ2
+
+`03_mlflow.ipynb`: два запуска, параметры, метрики и сохранённые Pipeline
+Результаты MLflow хранятся в `.local/mlflow/`
