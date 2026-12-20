@@ -63,3 +63,5 @@ Swagger: http://localhost:8000/docs. Остановка: `docker compose down`.
 ```bash
 uv run pytest
 ```
+
+Workflow `.github/workflows/tests.yml` запускает pytest при push и pull_request
