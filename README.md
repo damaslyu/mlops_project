@@ -70,3 +70,7 @@ Streamlit: http://localhost:8501. CSV содержит `prediction`, при на
 получены из двух частей test одного снимка.
 
 Workflow `.github/workflows/tests.yml` запускает pytest при push и pull_request.
+
+## Статистика
+
+`04_statistics.ipynb` сравнивает MAE двух моделей из ДЗ2 с помощью парного бутстрэпа
