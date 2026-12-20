@@ -59,3 +59,7 @@ Swagger: http://localhost:8000/docs. Остановка: `docker compose down`.
 
 `03_mlflow.ipynb`: два запуска, параметры, метрики и сохранённые Pipeline
 Результаты MLflow хранятся в `.local/mlflow/`
+
+```bash
+uv run pytest
+```
