@@ -57,11 +57,16 @@ Swagger: http://localhost:8000/docs. Остановка: `docker compose down`.
 
 ## ДЗ2
 
-`03_mlflow.ipynb`: два запуска, параметры, метрики и сохранённые Pipeline
-Результаты MLflow хранятся в `.local/mlflow/`
+`03_mlflow.ipynb`: два запуска, параметры, метрики и сохранённые Pipeline.
+Результаты MLflow хранятся в `.local/mlflow/`.
 
 ```bash
 uv run pytest
+uv run streamlit run app.py
 ```
 
-Workflow `.github/workflows/tests.yml` запускает pytest при push и pull_request
+Streamlit: http://localhost:8501. CSV содержит `prediction`, при наличии ответов `actual`.
+Примеры в `examples/predictions_baseline.csv` и `examples/predictions_new.csv`
+получены из двух частей test одного снимка.
+
+Workflow `.github/workflows/tests.yml` запускает pytest при push и pull_request.
