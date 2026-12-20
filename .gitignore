@@ -27,3 +27,8 @@ artifacts/
 .local/
 
 .ruff_cache/
+
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
